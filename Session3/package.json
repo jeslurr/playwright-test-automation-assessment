@@ -1,0 +1,46 @@
+{
+  "name": "session3",
+  "version": "1.0.0",
+  "description": "Playwright Test Automation - Session 4 Activity",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:critical": "playwright test --grep @critical",
+    "test:negative": "playwright test --grep @negative",
+    "test:chrome": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:all-browsers": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:parallel": "playwright test --workers=4",
+    "test:sequential": "playwright test --workers=1",
+    "test:recorded": "playwright test tests/recorded-test.spec.ts",
+    "test:pom": "playwright test tests/login-pom.spec.ts",
+    "test:xpath": "playwright test tests/xpath-practice.spec.ts",
+    "test:error": "playwright test tests/error-handling.spec.ts",
+    "test:happy": "playwright test tests/happy-path-negative.spec.ts --grep 'Happy Path'",
+    "test:ci": "playwright test --workers=2 --retries=2",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://opensource-demo.orangehrmlive.com",
+    "install:browsers": "playwright install"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "testing",
+    "e2e",
+    "ui-testing",
+    "pom",
+    "xpath"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.9"
+  }
+}

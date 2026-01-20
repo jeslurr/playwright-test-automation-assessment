@@ -1,0 +1,86 @@
+{
+  "validUsers": [
+    {
+      "email": "John@gmail.com",
+      "username": "johnd",
+      "password": "m38rmF$",
+      "name": {
+        "firstname": "John",
+        "lastname": "Doe"
+      },
+      "address": {
+        "city": "kilcoole",
+        "street": "7835 new road",
+        "number": 3,
+        "zipcode": "12926-3874",
+        "geolocation": {
+          "lat": "-37.3159",
+          "long": "81.1496"
+        }
+      },
+      "phone": "1-570-236-7033"
+    },
+    {
+      "email": "morrison@gmail.com",
+      "username": "mor_2314",
+      "password": "83r5^_",
+      "name": {
+        "firstname": "david",
+        "lastname": "morrison"
+      },
+      "address": {
+        "city": "Cullman",
+        "street": "frances ct",
+        "number": 86,
+        "zipcode": "29567-1452",
+        "geolocation": {
+          "lat": "-68.6102",
+          "long": "-47.0653"
+        }
+      },
+      "phone": "1-389-621-3560"
+    },
+    {
+      "email": "kevinryan@gmail.com",
+      "username": "kevinryan",
+      "password": "kev02937@",
+      "name": {
+        "firstname": "kevin",
+        "lastname": "ryan"
+      },
+      "address": {
+        "city": "San Antonio",
+        "street": "adams st",
+        "number": 245,
+        "zipcode": "80796-1234",
+        "geolocation": {
+          "lat": "40.3467",
+          "long": "-30.1310"
+        }
+      },
+      "phone": "1-210-555-0123"
+    }
+  ],
+  "updateUserData": [
+    {
+      "email": "updated@gmail.com",
+      "username": "johnd",
+      "password": "newPass123",
+      "name": {
+        "firstname": "John",
+        "lastname": "Updated"
+      },
+      "address": {
+        "city": "New York",
+        "street": "5th avenue",
+        "number": 100,
+        "zipcode": "10001-0000",
+        "geolocation": {
+          "lat": "40.7128",
+          "long": "-74.0060"
+        }
+      },
+      "phone": "1-212-555-9999"
+    }
+  ]
+}

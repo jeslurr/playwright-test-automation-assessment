@@ -1,0 +1,29 @@
+{
+  "validCredentials": [
+    {
+      "username": "mor_2314",
+      "password": "83r5^_"
+    },
+    {
+      "username": "johnd",
+      "password": "m38rmF$"
+    }
+  ],
+  "invalidCredentials": [
+    {
+      "description": "Wrong password",
+      "username": "mor_2314",
+      "password": "wrongpassword"
+    },
+    {
+      "description": "Non-existent user",
+      "username": "nonexistent",
+      "password": "password123"
+    },
+    {
+      "description": "Empty credentials",
+      "username": "",
+      "password": ""
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "missingRequiredFields": [
+    {
+      "description": "Missing email field",
+      "data": {
+        "username": "testuser",
+        "password": "pass123",
+        "name": {
+          "firstname": "Test",
+          "lastname": "User"
+        }
+      },
+      "expectedError": "email is required"
+    },
+    {
+      "description": "Missing username field",
+      "data": {
+        "email": "test@test.com",
+        "password": "pass123",
+        "name": {
+          "firstname": "Test",
+          "lastname": "User"
+        }
+      },
+      "expectedError": "username is required"
+    },
+    {
+      "description": "Missing password field",
+      "data": {
+        "email": "test@test.com",
+        "username": "testuser",
+        "name": {
+          "firstname": "Test",
+          "lastname": "User"
+        }
+      },
+      "expectedError": "password is required"
+    }
+  ],
+  "invalidFormats": [
+    {
+      "description": "Invalid email format",
+      "data": {
+        "email": "not-an-email",
+        "username": "testuser",
+        "password": "pass123",
+        "name": {
+          "firstname": "Test",
+          "lastname": "User"
+        }
+      },
+      "expectedError": "Invalid email format"
+    },
+    {
+      "description": "Empty username",
+      "data": {
+        "email": "test@test.com",
+        "username": "",
+        "password": "pass123",
+        "name": {
+          "firstname": "Test",
+          "lastname": "User"
+        }
+      },
+      "expectedError": "username cannot be empty"
+    },
+    {
+      "description": "Invalid phone format",
+      "data": {
+        "email": "test@test.com",
+        "username": "testuser",
+        "password": "pass123",
+        "name": {
+          "firstname": "Test",
+          "lastname": "User"
+        },
+        "phone": "invalid-phone"
+      },
+      "expectedError": "Invalid phone format"
+    }
+  ],
+  "emptyBody": {
+    "description": "Completely empty request body",
+    "data": {}
+  }
+}

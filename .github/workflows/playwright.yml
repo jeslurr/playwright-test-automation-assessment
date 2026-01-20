@@ -1,0 +1,96 @@
+name: Playwright Tests CI/CD
+
+# Trigger workflow on push and pull request events
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  # Allow manual trigger
+  workflow_dispatch:
+  # Schedule daily test runs 
+  schedule:
+    - cron: '0 0 * * *'
+
+# Environment variables
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  test:
+    name: Run Playwright Tests - Session 3
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: Session3/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./Session3
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        working-directory: ./Session3
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        working-directory: ./Session3
+        run: npx playwright test tests/happy-path-negative.spec.ts --project=chromium
+        continue-on-error: false
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: Session3/test-results/
+          retention-days: 30
+
+      - name: Upload Playwright HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: Session3/playwright-report/
+          retention-days: 30
+
+      - name: Upload screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: Session3/test-results/screenshots/
+          retention-days: 30
+
+  report:
+    name: Generate Test Report
+    runs-on: ubuntu-latest
+    needs: [test]
+    if: always()
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all-artifacts
+
+      - name: Display structure of downloaded files
+        run: ls -R all-artifacts
+
+      # Optionally publish results to GitHub Pages
+      # - name: Publish report to GitHub Pages
+      #   uses: peaceiris/actions-gh-pages@v3
+      #   with:
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     publish_dir: ./playwright-report

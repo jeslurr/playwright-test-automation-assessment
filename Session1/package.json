@@ -1,0 +1,22 @@
+{
+  "name": "session1",
+  "version": "1.0.0",
+  "description": "CURA Healthcare Service - Playwright Test Automation",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:chromium": "playwright test --project=chromium",
+    "test:login": "playwright test tests/login.spec.ts",
+    "test:appointment": "playwright test tests/appointment.spec.ts",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.9"
+  }
+}

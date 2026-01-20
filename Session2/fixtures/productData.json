@@ -1,0 +1,45 @@
+{
+  "validProducts": [
+    {
+      "title": "Test Product",
+      "price": 13.5,
+      "description": "lorem ipsum set",
+      "image": "https://i.pravatar.cc",
+      "category": "electronic"
+    },
+    {
+      "title": "Another Product",
+      "price": 25.99,
+      "description": "Great product description",
+      "image": "https://i.pravatar.cc/150",
+      "category": "jewelery"
+    }
+  ],
+  "invalidProducts": [
+    {
+      "description": "Missing title",
+      "data": {
+        "price": 13.5,
+        "description": "lorem ipsum set",
+        "category": "electronic"
+      }
+    },
+    {
+      "description": "Invalid price (negative)",
+      "data": {
+        "title": "Test Product",
+        "price": -10,
+        "description": "lorem ipsum set",
+        "category": "electronic"
+      }
+    },
+    {
+      "description": "Missing category",
+      "data": {
+        "title": "Test Product",
+        "price": 13.5,
+        "description": "lorem ipsum set"
+      }
+    }
+  ]
+}
